@@ -104,9 +104,10 @@ We can do this the long way or the short way.
 
 1. Copy your `id_rsa.pub` to the remote machine, using the `scp` command(`scp` stands for "secure copy", which uses `ssh` to securely copy a file from one machine to another) , like this `scp ~/.ssh/id_rsa.pub <YOUR-UNITY-ID-OR-USERNAME>@<YOUR-REMOTE-MACHINE-IP-ADDRESS>:` (NOTE the trailing `:` at the end of the command -- this specifies the destination of the file to the default user directory `~`).  
 2. `ssh` into the remote machine again.
-3. Append the contents of your `id_rsa.pub` to the `~/.ssh/authorized_keys` file, like this:  `cat id_rsa.pub >> ~/.ssh/authorized_keys`, where `>>` appends the output of the `cat` command to a file.  The `cat` command stands for "concatenate."
-4. Delete your `id_rsa.pub` file from the remote machine: `rm id_rsa.pub` 
-5. Exit the remote connection with `exit`.
+3. Create the `~/.ssh` folder if it does not already exist, using `mkdir ~/.ssh`.
+4. Append the contents of your `id_rsa.pub` to the `~/.ssh/authorized_keys` file, like this:  `cat id_rsa.pub >> ~/.ssh/authorized_keys`, where `>>` appends the output of the `cat` command to a file.  The `cat` command stands for "concatenate."
+5. Delete your `id_rsa.pub` file from the remote machine: `rm id_rsa.pub` 
+6. Exit the remote connection with `exit`.
 
 ### The short way (one line)
 
