@@ -102,6 +102,8 @@ We can do this the long way or the short way.
 
 ### The long way (more detail, recommended)
 
+If you're using Powershell, you'll want to replace the `~` in the commands below with your full path, something like `C:/Users/USERNAME/.ssh/.id_rsa.pub`.
+
 1. Copy your `id_rsa.pub` to the remote machine, using the `scp` command(`scp` stands for "secure copy", which uses `ssh` to securely copy a file from one machine to another) , like this `scp ~/.ssh/id_rsa.pub <YOUR-UNITY-ID-OR-USERNAME>@<YOUR-REMOTE-MACHINE-IP-ADDRESS>:` (NOTE the trailing `:` at the end of the command -- this specifies the destination of the file to the default user directory `~`).  
 2. `ssh` into the remote machine again.
 3. Create the `~/.ssh` folder if it does not already exist, using `mkdir ~/.ssh`.
