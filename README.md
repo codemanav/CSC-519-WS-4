@@ -138,7 +138,7 @@ Now we can get to the Ansible stuff :)
 
 ## 6. Set up the Ansible `hosts.yaml` file
 
-From the terminal, navigate the workshop directory.  Now create a file called `hosts.yaml` and add the following lines:
+From the on your local machine terminal, navigate the workshop directory.  Now create a file called `hosts.yaml` and add the following lines:
 ```
 [myserver]
 <YOUR-REMOTE-MACHINE-IP-ADDRESS> ansible_user=<YOUR-UNITY-ID-OR-USERNAME> 
