@@ -261,7 +261,7 @@ Congratulations, you've configured a remote machine with Ansible and started a w
 
 __THIS SECTION AND ITS DELIVERABLE ARE INDIVIDUAL WORK.__
 
-This step is asking you to pick up a little `nodejs` if you have not done so already, and I realize that we have not discussed `nodejs` in class.  But in the era of `ChatGPT`, it might not be a large barrier for you to create basic `nodejs` code.
+This step is asking you to pick up a little `nodejs` if you have not done so already, and I realize that we have not discussed `nodejs` in class.  So this is might be a little bit of "throwing someone into a swimming pool."  But in the era of `ChatGPT,` it might not be a large barrier for you to create basic `nodejs` code.
 
 Your Ansible playbook shall:
 
