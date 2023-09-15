@@ -238,7 +238,7 @@ So that we're clear, you're running the Ansible control node locally in a Docker
 
 NOTE:  __This command is intentionally wrong in 3 ways__, you'll need to try it to figure out the correct syntax:
 ```
-ansible -i ./hosts deploy-webserver.yml
+ansible-runplaybook -i ./hosts deploy-webserver.yml
 ```
 
 Once you get this working, you should see ansible's output from running the playbook.
@@ -275,6 +275,17 @@ Your Ansible playbook shall:
 * Run a `nodejs` app (a web server) on port `80` that responds with at least "Hello CSC-519 World!" (see this [NodeJS getting started guide](https://nodejs.org/en/docs/guides/getting-started-guide))
 * Use Ansbile to test that your web server is up ([see this example](https://blog.devops.dev/ansible-how-to-check-if-an-http-web-server-or-api-is-accessible-or-not-b4a98a6c748d))
 * BONUS: 0.5 bonus points are availble if your playbook creates a `SQL` database (any SQL database will do) *and* your `nodejs` app retrieves data from that DB and presents it on the landing page of your app. 
+
+### WORKSHOP NOTES:
+* You can fulfill the requirements of the workshop without configuring `nginx` and `nodejs` to work together  (it's optional).   `nginx` + `nodejs` is good for [static caching](https://medium.com/swlh/running-node-js-with-nginx-e349bf705e4e) and [load balancing](https://docs.nginx.com/nginx/deployment-guides/load-balance-third-party/node-js/).
+*  Your playbook should not get stuck on running the app -- check out this post for suggestions on [how to run a node app without waiting for it to finish](https://dev.to/arunbingari/ansible-deploying-a-nodejs-app-on-ec2-using-ansible-2o97).
+
+### Going Further
+* Explore Ansible [roles](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html)
+* [_"Implementation of a Continuous Integration and Deployment Pipeline for Containerized Applications in Amazon Web Services Using Jenkins, Ansible and Kubernetes"_](https://ieeexplore.ieee.org/abstract/document/9324857?casa_token=pIV8dXxrZLEAAAAA:z4sTYGAuxZWyMVyPxTshC73pjANXPEe41mADw63c2dl-8UCEaLWaal_p5B0R4k0E53K0Y85oLQ)
+* [_"Unleashing Full Potential of Ansible Framework: University Labs Administration"_](https://ieeexplore.ieee.org/abstract/document/8468270)
+
+
 
 
 
