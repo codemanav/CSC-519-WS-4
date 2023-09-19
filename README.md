@@ -214,7 +214,7 @@ On Windows, you can use a program like `powershell` or set up [Windows Subsystem
 
 On macOS or Linux, start the `terminal` program.  
 
-Navigate to the workshop directory.  From within the workshop directory, run this command to build the workshop and give it the "tag" `ws2` ("workshop-2").
+Navigate to the workshop directory.  From within the workshop directory, run this command to build the workshop and give it the "tag" `ws4` ("workshop-4").
 
 ```
 docker build . --tag ws4
