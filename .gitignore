@@ -1,0 +1,3 @@
+db_vars.yaml
+*/.env
+node_modules
