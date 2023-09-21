@@ -1,3 +1,17 @@
+#  INSTRUCTIONS TO RUN MY SOLUTION
+I did not want to commit DB passwords to the repo, so I used a db_vars.yaml file when configuring the database in Ansible and a .env file to hold the password in the application.
+
+Before running the application:
+- Create a file `db_vars.yaml` in the main directory and add the following content:
+```
+---
+root_password: "<root password>"
+user_password: "<user password>"
+```
+- Create a file `.env` in `./app` with the following content:
+```
+MYSQL_PASSWORD=<user password>
+```
 
 
 #  INTRO TO ANSIBLE
