@@ -24,13 +24,12 @@ Check out your fork of `CSC-519-WS-4` locally so you can work with it.
 ## 1. Provision a Cloud Instance (the "Inventory")
 
 As discussed in class, Ansible is a configuration managmeent tool. In this workshop, we're going to use Ansible to configure a remote machine.
-Therefore, we need to set up a machine to configure.   
+Therefore, we need to set up a machine to configure.  
 
-We want to set up a particular kind of machine---an __Ubuntu 22.04 LTS__ cloud instane.  You can do the following:
+We want to set up a particular kind of machine---an __Ubuntu 24.04 LTS__ cloud instance.  You can do the following:
 
 * __Recommended.__ Set up an  instance using NC State's [Virtual Computing Lab by clicking the "Reservations" button.](https://vcl.ncsu.edu/).   Create a "basic" reservation with a duration of up to 10 hours (you can also just do less (2 hours) if you know that you're just going to work on this workshop during class time).  After 10 hours your reservation will expire and you'll have to create a new one, but this is OK because the whole point of this workshop is for you to create an Ansible script that sets up the managed machine.   Once you make the reservation, it will be "pending" for a few minutes until the VM is provisioned.  Once the provisioning has completed, the "Connect" button will provide instructions on how to SSH into the managed machine.
-* Sign up for a [60-day free trial at DigitalOcean](https://www.digitalocean.com/try/free-trial-offer).   When you sign up, you get $200 credit for 60 days but it will ask for your credit card as backup. It won’t charge you anything until you use up the credit or if your credit expires. And at that point it’s still really cheap, starting at $0.00595/hr for a droplet (a virtual machine).
-* Use a differet cloud provider to provision an Ubuntu 22.04 LTS instance.
+* Sign up for a free trial with a cloud provider like [Amazon's AWS Free-Tier](https://aws.amazon.com/free/) or [Microsoft Azure](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account?icid=azurefreeaccount) to create an instance.
 
 Regardless of which method you choose from the list above, by the end of this step, you'll need:
 * The `ip-address` of the remote machine  (either something like `192.168.1.42` for an [IPv4](https://en.wikipedia.org/wiki/Internet_Protocol_version_4) address and `2001:db8:3333:4444:CCCC:DDDD:EEEE:FFFF` for an [IPv6](https://en.wikipedia.org/wiki/IPv6) address).
@@ -40,13 +39,13 @@ Regardless of which method you choose from the list above, by the end of this st
 
 ## 2. Generate SSH keys
 
-This step is about the "[secure shell](https://en.wikipedia.org/wiki/Secure_Shell)" more commonly known as `ssh` ("ESS-ESS-AECH").
+This step is about the "[secure shell](https://en.wikipedia.org/wiki/Secure_Shell)" more commonly known as `ssh` (pronunciation: "ESS-ESS-AECH").
 
 (You can skip this step if you already have an `id_rsa.pub` file generated from `ssh-keygen.`  You can test this if you have an `ssh` key from the terminal with this command: `ls ~/.ssh/id_rsa.pub`. 
 
 In order for your machine to act as the "Ansible Control Node," you need to be able to connect over an encrypted data channel to your remote machine (the "Inventory," as Ansible calls it).
 
-Here are Step-by-step guides for creating your `ssh` key, which will be stored in `~/.ssh/id_rsa.pub`:
+Here are Step-by-step guides for creating your `ssh` key, which will be stored in a file like `~/.ssh/id_rsa.pub`:
 
 * [Windows](https://github.ncsu.edu/software-engineering-for-robotics/course/wiki/Getting-Started-with-Command-line-Git#generate-ssh-key-on-windows-10)
 * [Setting up SSH keys on MacOS or Ubuntu](https://github.ncsu.edu/software-engineering-for-robotics/course/wiki/Getting-Started-with-Command-line-Git#generate-ssh-key-on-osx-or-ubuntu)
