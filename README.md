@@ -235,7 +235,7 @@ docker run -it <YOUR-DOCKER-VOLUME-MOUNT-COMMAND-1> <YOUR-DOCKER-VOLUME-MOUNT-CO
 So that we're clear, you're running the Ansible control node locally in a Docker container, with Docker configured to access local resources like `~/.ssh` and the contents of your workshop directory that has the `hosts` and `deploy-webserver.yaml` playbook.
 
 
-NOTE:  __This command is intentionally wrong in 3 ways__, you'll need to try it to figure out the correct syntax:
+NOTE: 🚨🚨🚨  __This command is intentionally wrong in 3 ways__ 🚨🚨🚨, you'll need to try it to figure out the correct syntax :
 ```
 ansible-runplaybook -i ./hosts deploy-webserver.yml
 ```
@@ -273,7 +273,7 @@ Your Ansible playbook shall:
 * Install `nodejs` `npm` packages required to run your web app (if any).
 * Run a `nodejs` app (a web server) on port `80` that responds with at least "Hello CSC-519 World!" (see this [NodeJS getting started guide](https://nodejs.org/en/docs/guides/getting-started-guide))
 * Use Ansbile to test that your web server is up ([see this example](https://blog.devops.dev/ansible-how-to-check-if-an-http-web-server-or-api-is-accessible-or-not-b4a98a6c748d))
-* BONUS: 0.5 bonus points are availble if your playbook creates a `SQL` database (any SQL database will do) *and* your `nodejs` app retrieves data from that DB and presents it on the landing page of your app. 
+* Stretch Goal: your playbook creates a `SQL` database (any SQL database will do) *and* your `nodejs` app retrieves data from that DB and presents it on the landing page of your app. 
 
 ### WORKSHOP NOTES:
 * You can fulfill the requirements of the workshop without configuring `nginx` and `nodejs` to work together  (it's optional).   `nginx` + `nodejs` is good for [static caching](https://medium.com/swlh/running-node-js-with-nginx-e349bf705e4e) and [load balancing](https://docs.nginx.com/nginx/deployment-guides/load-balance-third-party/node-js/).
@@ -285,10 +285,6 @@ Your Ansible playbook shall:
 * [_"Unleashing Full Potential of Ansible Framework: University Labs Administration"_](https://ieeexplore.ieee.org/abstract/document/8468270)
 
 
-
-
-
-Due 23:59 AOE Thursday, September 21st, Repo synched. 
 
 Complete the questions here:
 [Google Form file upload](https://forms.gle/LKjM5QAL6GvT1MFK9)
@@ -305,9 +301,8 @@ You'll be graded on the following rubric:
 | ITEM | POINTS |
 |--|--|
 | Repo properly forked and configured with teaching staff as collaborators | 0.25 |
-| Form question | 0.25 |
-| Program fulfills requirements | 3.5 |
+| Form question | 1.0 |
+| Program fulfills requirements | 2.75 |
 | Form not submitted | -2.0 |
-| Database Connection -- see above.| __+0.5 BONUS__|
-| `ssh` keys or any tokens checked in on your repo in any format | __-4.0__ |
+| `ssh` keys or any tokens checked in on your repo in any format | __-2.0__ |
 
