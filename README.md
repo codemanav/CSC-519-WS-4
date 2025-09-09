@@ -16,7 +16,7 @@ In this workshop, the goal is for you to learn about how manage a configuration 
 
 Firstly, create a copy of `CSC-519-WS-4` by [forking it](https://en.wikipedia.org/wiki/Fork_(software_development)) to your user account.  Do not change the name.
 
-NOTE: Add the teaching staff as "admin" level collaborators (unity IDs: `mrahman` and `jwore`) under "Settings > Collaborators and Teams."
+NOTE: Add the teaching staff as "admin" level collaborators under "Settings > Collaborators and Teams."
 
 Check out your fork of `CSC-519-WS-4` locally so you can work with it.
 
