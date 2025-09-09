@@ -235,7 +235,7 @@ docker run -it <YOUR-DOCKER-VOLUME-MOUNT-COMMAND-1> <YOUR-DOCKER-VOLUME-MOUNT-CO
 So that we're clear, you're running the Ansible control node locally in a Docker container, with Docker configured to access local resources like `~/.ssh` and the contents of your workshop directory that has the `hosts` and `deploy-webserver.yaml` playbook.
 
 
-NOTE: 🚨🚨🚨  __This command is intentionally wrong in 3 ways__ 🚨🚨🚨, you'll need to try it to figure out the correct syntax :
+NOTE: 🚨🚨🚨  __The following command listed below is intentionally wrong in 3 ways__ 🚨🚨🚨, you'll need to try it to figure out the correct syntax :
 ```
 ansible-runplaybook -i ./hosts deploy-webserver.yml
 ```
