@@ -227,7 +227,7 @@ To run `ansible-playbook` from within a Docker container, we're going to need to
 * your local `.ssh` directory should be mounted as `/root/.ssh` in the container (<YOUR-DOCKER-VOLUME-MOUNT-COMMAND-2> below)
 
 ```
-docker run -it <YOUR-DOCKER-VOLUME-MOUNT-COMMAND-1> <YOUR-DOCKER-VOLUME-MOUNT-COMMAND-2> ws4
+docker run -it <YOUR-DOCKER-VOLUME-MOUNT-COMMAND-1>:<YOUR-DOCKER-VOLUME-MOUNT-COMMAND-2> ws4
 ```
 
 ## 9. Run the playbook
