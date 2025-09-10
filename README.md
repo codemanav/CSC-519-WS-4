@@ -16,7 +16,7 @@ In this workshop, the goal is for you to learn about how manage a configuration 
 
 Firstly, create a copy of `CSC-519-WS-4` by [forking it](https://en.wikipedia.org/wiki/Fork_(software_development)) to your user account.  Do not change the name.
 
-NOTE: Add the teaching staff as "admin" level collaborators under "Settings > Collaborators and Teams."
+NOTE: Add the teaching staff as `admin` level collaborators under "Settings > Collaborators and Teams."
 
 Check out your fork of `CSC-519-WS-4` locally so you can work with it.
 
@@ -26,10 +26,10 @@ Check out your fork of `CSC-519-WS-4` locally so you can work with it.
 As discussed in class, Ansible is a configuration managmeent tool. In this workshop, we're going to use Ansible to configure a remote machine.
 Therefore, we need to set up a machine to configure.  
 
-We want to set up a particular kind of machine---an __Ubuntu 24.04 LTS__ cloud instance.  You can do the following:
+We want to set up a particular kind of machine---an __Ubuntu 24.04 LTS__ cloud instance.  There are many ways to create a fresh Ubuntu instance, and you may choose any one of the following:
 
-* __Recommended.__ Set up an  instance using NC State's [Virtual Computing Lab by clicking the "Reservations" button.](https://vcl.ncsu.edu/).   Create a "basic" reservation with a duration of up to 10 hours (you can also just do less (2 hours) if you know that you're just going to work on this workshop during class time).  After 10 hours your reservation will expire and you'll have to create a new one, but this is OK because the whole point of this workshop is for you to create an Ansible script that sets up the managed machine.   Once you make the reservation, it will be "pending" for a few minutes until the VM is provisioned.  Once the provisioning has completed, the "Connect" button will provide instructions on how to SSH into the managed machine.
-* Sign up for a free trial with a cloud provider like [Amazon's AWS Free-Tier](https://aws.amazon.com/free/) or [Microsoft Azure](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account?icid=azurefreeaccount) to create an instance.
+* __Use a Virtual Computing Lab (VCL) instance (recommended, free)__ Set up an  instance using NC State's [Virtual Computing Lab (VCL) by clicking the "Reservations" button.](https://vcl.ncsu.edu/).   Create a "basic" reservation of an an Ubuntu 24.04 instance for up to 10 hours.  After your reservation expires, you might have to create a new one, but this is OK because the whole point of this workshop is for you to create an Ansible script that sets up your managed machine.   Once you make the reservation, it will be "pending" for a few minutes until the VM is provisioned.  Once the provisioning has completed, the "Connect" button will provide instructions on how to SSH into the managed machine.
+* Use a commercial cloud provider (might be a longer term instance, but it might not be free).  You can use any cloud provider you like, and some offer a free trial with a cloud provider like [Amazon's AWS Free-Tier](https://aws.amazon.com/free/) or [Microsoft Azure](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account?icid=azurefreeaccount).  Each cloud provider might have a slightly different way to authenticate, but the instructions below assume you will be able to access your instance with SSH keys.
 
 Regardless of which method you choose from the list above, by the end of this step, you'll need:
 * The `ip-address` of the remote machine  (either something like `192.168.1.42` for an [IPv4](https://en.wikipedia.org/wiki/Internet_Protocol_version_4) address and `2001:db8:3333:4444:CCCC:DDDD:EEEE:FFFF` for an [IPv6](https://en.wikipedia.org/wiki/IPv6) address).
@@ -45,12 +45,12 @@ This step is about the "[secure shell](https://en.wikipedia.org/wiki/Secure_Shel
 
 In order for your machine to act as the "Ansible Control Node," you need to be able to connect over an encrypted data channel to your remote machine (the "Inventory," as Ansible calls it).
 
-Here are Step-by-step guides for creating your `ssh` key, which will be stored in a file like `~/.ssh/id_rsa.pub`:
+Here are Step-by-step guides for creating your `ssh` key, which will be stored in a file named something like `~/.ssh/id_rsa.pub`:
 
-* [Windows](https://github.ncsu.edu/software-engineering-for-robotics/course/wiki/Getting-Started-with-Command-line-Git#generate-ssh-key-on-windows-10)
+* [Windows](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement)
 * [Setting up SSH keys on MacOS or Ubuntu](https://github.ncsu.edu/software-engineering-for-robotics/course/wiki/Getting-Started-with-Command-line-Git#generate-ssh-key-on-osx-or-ubuntu)
 
-In either case, confirm from a terminal that you now have an `id_rsa.pub` from the terminal:
+In either case, confirm from a terminal that you now have an `id_rsa.pub` from the terminal.
 
 ```
 ls ~/.ssh/id_rsa.pub
@@ -263,7 +263,7 @@ Congratulations, you've configured a remote machine with Ansible and started a w
 
 __THIS SECTION AND ITS DELIVERABLE ARE INDIVIDUAL WORK.__
 
-This step is asking you to pick up a little `nodejs` if you have not done so already, and I realize that we have not discussed `nodejs` in class.  So this is might be a little bit of "throwing someone into a swimming pool."  But in the era of `ChatGPT,` it might not be a large barrier for you to create basic `nodejs` code.
+This step is asking you to pick up a little `nodejs` if you have not done so already, and I realize that we have not discussed `nodejs` in class.  So this is might be a little bit of "throwing someone into a swimming pool."  But in the era of Generative AI, I believe you should be able to create basic `nodejs` code.
 
 Your Ansible playbook shall:
 
@@ -273,7 +273,7 @@ Your Ansible playbook shall:
 * Install `nodejs` `npm` packages required to run your web app (if any).
 * Run a `nodejs` app (a web server) on port `80` that responds with at least "Hello CSC-519 World!" (see this [NodeJS getting started guide](https://nodejs.org/en/docs/guides/getting-started-guide))
 * Use Ansbile to test that your web server is up ([see this example](https://blog.devops.dev/ansible-how-to-check-if-an-http-web-server-or-api-is-accessible-or-not-b4a98a6c748d))
-* Stretch Goal: your playbook creates a `SQL` database (any SQL database will do) *and* your `nodejs` app retrieves data from that DB and presents it on the landing page of your app. 
+* Create a `SQL` database (any SQL-flavored database will do) *and* your `nodejs` app retrieves data from that DB and presents it on the landing page of your app. 
 
 ### WORKSHOP NOTES:
 * You can fulfill the requirements of the workshop without configuring `nginx` and `nodejs` to work together  (it's optional).   `nginx` + `nodejs` is good for [static caching](https://medium.com/swlh/running-node-js-with-nginx-e349bf705e4e) and [load balancing](https://docs.nginx.com/nginx/deployment-guides/load-balance-third-party/node-js/).
