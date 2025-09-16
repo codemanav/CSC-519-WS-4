@@ -1,0 +1,73 @@
+---
+- name: CSC-519 Workshop 4 Playbook
+  hosts: myserver
+  become: yes
+
+  vars:
+    app_dir: "/home/{{ ansible_user }}/nodeapp"
+    app_file: "{{ app_dir }}/app.js"
+    app_port: 3000   # Change to 80 if you enable setcap for node
+
+  tasks:
+    # --- Install packages ---
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install required packages
+      apt:
+        name:
+          - nginx
+          - nodejs
+          - npm
+        state: present
+
+    - name: Start and enable nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+    # --- Setup app directory ---
+    - name: Create application directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: '0755'
+
+    # --- NodeJS app ---
+    - name: Deploy simple NodeJS app
+      copy:
+        dest: "{{ app_file }}"
+        content: |
+          const http = require('http');
+          const server = http.createServer((req, res) => {
+            res.end("Hello CSC-519 World!");
+          });
+          server.listen({{ app_port }});
+
+    # --- Kill existing NodeJS app if running ---
+    - name: Kill existing NodeJS process on port {{ app_port }}
+      shell: |
+        pid=$(lsof -t -i :{{ app_port }}) && kill -9 $pid || true
+      ignore_errors: true
+
+    # --- Run app ---
+    - name: Run NodeJS app in background
+      shell: "nohup node {{ app_file }} > {{ app_dir }}/app.log 2>&1 &"
+      args:
+        executable: /bin/bash
+
+    # --- Verify app is running ---
+    - name: Verify NodeJS web server is responding
+      uri:
+        url: "http://{{ inventory_hostname }}:{{ app_port }}"
+        return_content: yes
+      register: webpage
+
+    - name: Check if response contains Hello CSC-519 World!
+      assert:
+        that:
+          - "'Hello CSC-519 World!' in webpage.content"
+        fail_msg: "NodeJS server did not return expected response"
+        success_msg: "NodeJS server returned: {{ webpage.content }}"
