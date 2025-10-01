@@ -21,7 +21,6 @@
           - nodejs
           - npm
         state: present
-    
     - name: Expose port 3000 with iptables 
       shell: "iptables -I INPUT -p tcp -m tcp --dport 3000 -j ACCEPT"
 
